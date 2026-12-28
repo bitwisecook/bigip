@@ -1,0 +1,31 @@
+:root {
+  color-scheme: light dark;
+  --surface: light-dark(#fff, #17212b);
+  --text: light-dark(#17202c, #e8eef5);
+  --quiet: light-dark(#505c6c, #b4c1d3);
+  --background: light-dark(#edf2f7, #10171f);
+  --line: light-dark(#ced9e5, #394a5d);
+  --link: light-dark(#064aa1, #9fcaff);
+}
+body {
+  margin: 0;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+main, footer { max-width: 62rem; margin-inline: auto; }
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; }
+a { color: var(--link); text-underline-offset: .18em; }
+a:focus-visible { outline: .15rem solid var(--link); outline-offset: .23rem; }
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.projects li { padding: 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+.projects a { font-size: 1.25rem; font-weight: 650; }
+small, footer { color: var(--quiet); font-size: .875rem; }
+footer { margin-top: 2rem; }

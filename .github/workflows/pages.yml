@@ -1,0 +1,100 @@
+name: Publish BIG-IP Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "31 5 * * *"
+  workflow_dispatch:
+    inputs:
+      sdk_revision:
+        description: Optional exact SDK source commit
+        type: string
+      report_revision:
+        description: Optional exact Report source commit
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shared-bigip-pages
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    runs-on: ubuntu-latest
+    outputs:
+      sdk: ${{ steps.refs.outputs.sdk }}
+      report: ${{ steps.refs.outputs.report }}
+    steps:
+      - id: refs
+        env:
+          SDK: ${{ inputs.sdk_revision }}
+          REPORT: ${{ inputs.report_revision }}
+        run: |
+          set -euo pipefail
+          sdk=${SDK:-$(git ls-remote https://github.com/bitwisecook/bigip-control-rs.git refs/heads/bc/shared-bigip-pages | cut -f1)}
+          report=${REPORT:-$(git ls-remote https://github.com/bitwisecook/bigip-report.git refs/heads/bc/shared-bigip-pages | cut -f1)}
+          [[ "$sdk" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$report" =~ ^[0-9a-f]{64}$ ]]
+          printf 'sdk=%s\nreport=%s\n' "$sdk" "$report" >> "$GITHUB_OUTPUT"
+
+  sdk:
+    needs: sources
+    uses: bitwisecook/bigip-control-rs/.github/workflows/packages.yml@904b8b4ee286f7c3817a06efc5f8dd201d39e42ae26fb63106b6d1d7f435475b
+    # The producer's own release and deploy jobs declare these permissions.
+    # Their conditions exclude this call. The token is for the hub repository.
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    with:
+      source_revision: ${{ needs.sources.outputs.sdk }}
+
+  report:
+    needs: sources
+    uses: bitwisecook/bigip-report/.github/workflows/github-pages.yml@23c1e6f58f2862f9e8313ff709e86feab29d324d39a7ea9d3bd956ea4df637ff
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    with:
+      source_revision: ${{ needs.sources.outputs.report }}
+
+  assemble:
+    needs: [sdk, report]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: bigip-sdk-site
+          path: rendered/sdk
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: bigip-report-site
+          path: rendered/report
+      - name: Assemble the product sites
+        run: |
+          set -euo pipefail
+          export LC_ALL=C
+          mapfile -t archives < <(find rendered/sdk -maxdepth 1 -name '*.tar.gz')
+          test "${#archives[@]}" -eq 1
+          python3 tools/assemble.py --sdk "${archives[0]}" --report rendered/report --out site --revision "$GITHUB_SHA"
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: site
+
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

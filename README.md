@@ -1,0 +1,12 @@
+# BIG-IP Pages
+
+This repository publishes [BIG-IP tools and documentation](https://bitwisecook.github.io/bigip/).
+
+- `/bigip/sdk/` contains the manuals and API references from [bigip-control-rs](https://github.com/bitwisecook/bigip-control-rs).
+- `/bigip/report/` contains the browser generator and example estate from [bigip-report](https://github.com/bitwisecook/bigip-report).
+- [Tcl-LSP](https://bitwisecook.github.io/tcl-lsp/) publishes its own Tcl tools.
+
+The Pages workflow calls each repository's build workflow at a pinned revision.
+It builds both sites from exact commits and keeps the original UTC render dates
+when it assembles the shared site. The deployed `build-info.json` records the
+commits, versions and render dates.
