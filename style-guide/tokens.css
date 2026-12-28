@@ -1,0 +1,66 @@
+/* BIG-IP visual tokens. Load once and use the role names in components. */
+:root, [data-bigip-theme] {
+  --bigip-navy-0: #08152b;
+  --bigip-navy-1: #102746;
+  --bigip-navy-2: #193855;
+  --bigip-glacier-0: #fcfeff;
+  --bigip-glacier-1: #edf6fe;
+  --bigip-glacier-2: #e0edf9;
+  --bigip-oat: #f2c477;
+  --bigip-cyan: #7addf2;
+  --bigip-ink: #142943;
+
+  --bigip-font: system-ui, sans-serif;
+  --bigip-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+  --bigip-space-1: .25rem;
+  --bigip-space-2: .5rem;
+  --bigip-space-3: .75rem;
+  --bigip-space-4: 1rem;
+  --bigip-space-5: 1.5rem;
+  --bigip-space-6: 2rem;
+  --bigip-radius-control: .5rem;
+  --bigip-radius-panel: .875rem;
+  --bigip-radius-feature: 1.25rem;
+  --bigip-radius-pill: 50rem;
+  --bigip-hit-target: 2.75rem;
+  --bigip-focus-width: .125rem;
+  --bigip-focus-offset: .1875rem;
+  --bigip-motion-quick: 150ms;
+
+  color-scheme: light dark;
+  --bigip-page: light-dark(var(--bigip-glacier-0), var(--bigip-navy-0));
+  --bigip-gradient: linear-gradient(180deg,
+    light-dark(var(--bigip-glacier-0), var(--bigip-navy-0)),
+    light-dark(var(--bigip-glacier-1), var(--bigip-navy-1)) 50%,
+    light-dark(var(--bigip-glacier-2), var(--bigip-navy-2)));
+  --bigip-panel: light-dark(#fff, #132b47);
+  --bigip-panel-raised: light-dark(var(--bigip-glacier-1), #1b3858);
+  --bigip-text: light-dark(var(--bigip-ink), #f2f8ff);
+  --bigip-text-muted: light-dark(#3d576e, #bbcee1);
+  --bigip-border: light-dark(#8198ad, #728fa9);
+  --bigip-border-control: light-dark(#5d7891, #8ca5bc);
+  --bigip-link: light-dark(#005b80, var(--bigip-cyan));
+  --bigip-focus: var(--bigip-link);
+  --bigip-selection: light-dark(#dceef8, #214661);
+  --bigip-primary: var(--bigip-oat);
+  --bigip-primary-hover: #f7d497;
+  --bigip-primary-active: #e8ad58;
+  --bigip-primary-text: var(--bigip-ink);
+  --bigip-primary-border: light-dark(#8a581e, var(--bigip-oat));
+
+  --bigip-healthy: light-dark(#155d3c, #9ce4b5);
+  --bigip-healthy-bg: light-dark(#e4f4e9, #16382a);
+  --bigip-warning: light-dark(#765000, #ffdb91);
+  --bigip-warning-bg: light-dark(#fff1d2, #413215);
+  --bigip-error: light-dark(#8f2535, #ffadb6);
+  --bigip-error-bg: light-dark(#fce9ed, #492531);
+  --bigip-unknown: light-dark(#40566f, #c4d3e2);
+  --bigip-unknown-bg: light-dark(#e7eef6, #2b3d51);
+}
+
+[data-bigip-theme="light"] { color-scheme: light; }
+[data-bigip-theme="dark"] { color-scheme: dark; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root, [data-bigip-theme] { --bigip-motion-quick: 0ms; }
+}

@@ -95,7 +95,7 @@ def native_landing_languages():
 def assemble_onboarding(source: Path, destination: Path, stamps):
     footer = (
         f'<footer><p>BIG-IP SDK {stamps["sdk"]}</p>'
-        f'<p>BIG-IP report {stamps["report"]}</p><p>Site {stamps["site"]}</p></footer>'
+        f'<p>BIG-IP report {stamps["report"]}</p><p>Site {stamps["site"]}</p>'
     )
     destinations = ["index.html", *(f"getting-started/{journey}.html" for journey in GUIDES)]
     for relative in destinations:
@@ -108,7 +108,7 @@ def assemble_onboarding(source: Path, destination: Path, stamps):
         values = {
             "root": root,
             "header": HEADER.format(root=root, getting_started=getting_started),
-            "footer": footer,
+            "footer": footer + f'<p><a href="{root}style-guide/">Visual style guide</a></p></footer>',
         }
         for journey in GUIDES:
             values[f"{journey}-tabs"] = language_picker(root, journey, relative == "index.html")

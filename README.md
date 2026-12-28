@@ -17,3 +17,7 @@ guide links. The browser also remembers the selection for visits without a
 language in the URL. The native manuals have a direct link back to the hub.
 Keep language routes in `tools/onboarding.py` aligned with the SDK producer.
 Assembly checks that each native manual and linked estate section exists.
+
+The [visual style guide](style-guide/index.html) defines the Golden Oat and
+Glacier palette, shapes and components for the docs and Control Offsite.
+Use [the shared CSS tokens](style-guide/tokens.css) in consuming themes.

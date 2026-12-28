@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>BIG-IP visual style guide</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>BIG-IP visual style guide</h1>
+      <p>Golden Oat and Glacier for the shared docs, native manuals and Control Offsite.</p>
+      <nav aria-label="Style guide">
+        <a href="#palette">Palette</a>
+        <a href="#shapes">Shapes</a>
+        <a href="#components">Components</a>
+        <a href="#applications">Where to use them</a>
+        <a href="#tokens">CSS tokens</a>
+      </nav>
+    </header>
+
+    <section id="palette">
+      <h2>Palette</h2>
+      <div class="examples">
+        <article class="example" data-bigip-theme="dark">
+          <h3>Dark · Navy</h3>
+          <div class="stops"><span>#08152B · Top</span><span>#102746 · Middle</span><span>#193855 · Bottom</span></div>
+          <div class="sample">
+            <h4>Configure one BIG-IP</h4>
+            <p>Follow a listener to its pool and TLS configuration.</p>
+            <div class="actions"><span class="button primary">Start guide</span><span class="link-example">Native docs ↗</span></div>
+          </div>
+          <div class="pair"><span class="oat">Golden Oat · #F2C477</span><span class="cyan">Cyan · #7ADDF2</span></div>
+        </article>
+        <article class="example" data-bigip-theme="light">
+          <h3>Light · Glacier</h3>
+          <div class="stops"><span>#FCFEFF · Top</span><span>#EDF6FE · Middle</span><span>#E0EDF9 · Bottom</span></div>
+          <div class="sample">
+            <h4>Configure one BIG-IP</h4>
+            <p>Follow a listener to its pool and TLS configuration.</p>
+            <div class="actions"><span class="button primary">Start guide</span><span class="link-example">Native docs ↗</span></div>
+          </div>
+          <div class="pair"><span class="oat">Golden Oat · #F2C477</span><span class="ink-link">Link blue · #005B80</span></div>
+        </article>
+      </div>
+      <dl class="rules">
+        <dt>Navy and Glacier</dt><dd>Use the three-stop fade on landing pages, guide introductions and large overview panels. Use solid surfaces for reading, tables, code and dense controls.</dd>
+        <dt>Golden Oat</dt><dd>Use for the main action in each task, such as Start guide or Preview change. Use navy text on the gold fill in both themes. Use the same dark-gold border to define the button on Glacier.</dd>
+        <dt>Cyan and link blue</dt><dd>Use cyan on navy and deep blue on Glacier for links, keyboard focus, the current language and selected items. Underline links in prose. Mark selection with a border or underline as well as a colour.</dd>
+        <dt>Text and borders</dt><dd>Use the main text colour for headings, body copy and data. Use the muted colour for metadata. Use thin borders to separate panels, and stronger borders for inputs and interactive controls.</dd>
+      </dl>
+    </section>
+
+    <section id="shapes">
+      <h2>Shapes, spacing and type</h2>
+      <div class="shape-grid">
+        <div class="shape control">Control <code>8px</code></div>
+        <div class="shape panel">Panel <code>14px</code></div>
+        <div class="shape feature">Feature card <code>20px</code></div>
+        <div class="shape pill">Status pill</div>
+      </div>
+      <ul class="plain-rules">
+        <li>Use the control radius for buttons, inputs, code actions and tabs. Use the panel radius for ordinary cards and the feature radius for bento cards.</li>
+        <li>Use pills for short status labels. Keep diagram nodes and table headers rectangular, with a small radius where a node needs an outline.</li>
+        <li>Use the 4, 8, 12, 16, 24 and 32 pixel spacing scale. Give touch controls at least 44 × 44 CSS pixels.</li>
+        <li>Use the system sans-serif for prose and controls. Use the system monospace for code, IP addresses, object paths, timestamps and IDs. Keep document prose near 65 characters per line.</li>
+        <li>Use a visible focus outline with an offset. Respect reduced motion and system high-contrast settings.</li>
+      </ul>
+    </section>
+
+    <section id="components">
+      <h2>Component examples</h2>
+      <div class="examples">
+        <article class="example operational" data-bigip-theme="dark">
+          <h3>Dark · Control Offsite</h3>
+          <div class="sample">
+            <h4>Pool membership</h4>
+            <div class="actions"><span class="button primary">Preview change</span><span class="button secondary">Inspect evidence</span></div>
+            <div class="sample-tabs"><span class="selected">Overview</span><span>Members</span><span>History</span></div>
+            <ul class="states"><li class="healthy">✓ Healthy</li><li class="warning">! Stale</li><li class="error">× Offline</li><li class="unknown">? Unknown</li></ul>
+          </div>
+        </article>
+        <article class="example operational" data-bigip-theme="light">
+          <h3>Light · Control Offsite</h3>
+          <div class="sample">
+            <h4>Pool membership</h4>
+            <div class="actions"><span class="button primary">Preview change</span><span class="button secondary">Inspect evidence</span></div>
+            <div class="sample-tabs"><span class="selected">Overview</span><span>Members</span><span>History</span></div>
+            <ul class="states"><li class="healthy">✓ Healthy</li><li class="warning">! Stale</li><li class="error">× Offline</li><li class="unknown">? Unknown</li></ul>
+          </div>
+        </article>
+      </div>
+      <ul class="plain-rules">
+        <li>Use outlined controls for secondary and destructive actions. Name the effect explicitly, such as Delete pool. Reserve red for failure or offline evidence and validation messages.</li>
+        <li>Pair status colours with text and a symbol. Keep unknown, stale and offline distinct. Show text or a pattern as well as the colour in charts and diagrams.</li>
+        <li>Keep selection, hover, keyboard focus and status visually distinct. A selected item can also be unhealthy.</li>
+      </ul>
+    </section>
+
+    <section id="applications">
+      <h2>Where to use it</h2>
+      <div class="applications">
+        <article><h3>Shared docs and native manuals</h3><p>Use the fade and bento cards for entry points. Give code blocks and long articles solid surfaces. Map links, focus, selected navigation and syntax accents onto each generator’s theme. Keep its native navigation, search and API structure. Share the palette, diagrams and captions where the subject is common.</p></article>
+        <article><h3>Control Offsite</h3><p>Use the fade in the overview and solid panels for search, tables and evidence. Use Golden Oat for the next deliberate action. Use cyan or link blue for selections, live trace highlights and links to evidence. Keep status colours separate from action colours. Use icons and labels for changes in state.</p></article>
+        <article><h3>Diagrams and traces</h3><p>Use normal text or the control-border colour for ordinary nodes and connectors. Use the link colour for the selected path. In comparison diagrams, add dashed or dotted lines and labels for alternatives. Label health, stale evidence and uncertainty directly. Provide both themes and test edge and label contrast.</p></article>
+      </div>
+    </section>
+
+    <section id="tokens">
+      <h2>CSS tokens</h2>
+      <p><a href="tokens.css">Get the shared CSS</a>. Load it before component styles. Its default follows the operating system. Add <code>data-bigip-theme="light"</code> or <code>"dark"</code> to a section or page when the host has an explicit preference.</p>
+      <pre><code>.primary-action {
+  background: var(--bigip-primary);
+  color: var(--bigip-primary-text);
+  border: 1px solid var(--bigip-primary-border);
+  border-radius: var(--bigip-radius-control);
+  min-block-size: var(--bigip-hit-target);
+}</code></pre>
+      <p>Test body text and links at 4.5:1 or higher, and required control boundaries and focus indicators at 3:1 or higher against adjacent colours. Check both themes, keyboard use and phone widths before adopting the tokens.</p>
+    </section>
+  </main>
+</body>
+</html>

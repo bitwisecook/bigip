@@ -125,6 +125,7 @@ def main():
     assemble_onboarding(ROOT, args.out, {product: stamp(values) for product, values in info.items()})
     for asset in ("site.css", "language.js"):
         shutil.copyfile(ROOT / asset, args.out / asset)
+    shutil.copytree(ROOT / "style-guide", args.out / "style-guide")
     (args.out / "build-info.json").write_text(json.dumps(info, indent=2) + "\n")
 
 
