@@ -42,7 +42,7 @@ jobs:
 
   sdk:
     needs: sources
-    uses: bitwisecook/bigip-control-rs/.github/workflows/packages.yml@904b8b4ee286f7c3817a06efc5f8dd201d39e42ae26fb63106b6d1d7f435475b
+    uses: bitwisecook/bigip-control-rs/.github/workflows/packages.yml@925dff2a0f1a9b462f6b38dc56466c19a5736875a9b2115c7e9d256d8e29bea8
     # The producer's own release and deploy jobs declare these permissions.
     # Their conditions exclude this call. The token is for the hub repository.
     permissions:
