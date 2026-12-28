@@ -61,11 +61,15 @@ def update_pages(directory, info):
         data = updated = path.read_bytes()
         for old, new in ROUTES.items():
             updated = updated.replace(CANONICAL + old, CANONICAL + new)
-        if path.suffix == ".html" and b"</body>" in updated and b'class="build-stamp"' not in updated:
-            # The report apps already render their own in-document engine stamp.
-            if directory.name == "sdk" or path.parent == directory:
+        # Report applications already include their own engine stamp.
+        is_generated_app = directory.name == "report" and path.parent != directory
+        if path.suffix == ".html" and not is_generated_app and b'class="build-stamp"' not in updated:
+            if b"</body>" in updated:
                 start, end = updated.rsplit(b"</body>", 1)
                 updated = start + footer + b"</body>" + end
+            elif path == directory / "index.html":
+                start, delimiter, end = updated.rpartition(b"</html>")
+                updated = start + footer + delimiter + end if delimiter else updated + footer
         if data != updated:
             path.write_bytes(updated)
 
