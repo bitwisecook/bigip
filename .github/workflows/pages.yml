@@ -35,7 +35,7 @@ jobs:
         run: |
           set -euo pipefail
           sdk=${SDK:-$(git ls-remote https://github.com/bitwisecook/bigip-control-rs.git refs/heads/bc/shared-bigip-pages | cut -f1)}
-          report=${REPORT:-$(git ls-remote https://github.com/bitwisecook/bigip-report.git refs/heads/bc/shared-bigip-pages | cut -f1)}
+          report=${REPORT:-$(git ls-remote https://github.com/bitwisecook/bigip-report.git refs/heads/bc/browser-live-report | cut -f1)}
           [[ "$sdk" =~ ^[0-9a-f]{64}$ ]]
           [[ "$report" =~ ^[0-9a-f]{64}$ ]]
           printf 'sdk=%s\nreport=%s\n' "$sdk" "$report" >> "$GITHUB_OUTPUT"
@@ -54,7 +54,7 @@ jobs:
 
   report:
     needs: sources
-    uses: bitwisecook/bigip-report/.github/workflows/github-pages.yml@23c1e6f58f2862f9e8313ff709e86feab29d324d39a7ea9d3bd956ea4df637ff
+    uses: bitwisecook/bigip-report/.github/workflows/github-pages.yml@37c4369cac2eb28b834a38fe3df80c78f2a2d454fba5c9a80147c21558813c5e
     permissions:
       contents: read
       pages: write
