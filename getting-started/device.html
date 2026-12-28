@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Configure one BIG-IP</title>
+  <link rel="stylesheet" href="{{root}}site.css">
+  <script src="{{root}}language.js" defer></script>
+</head>
+<body>
+  {{header}}
+  <main id="main">
+    <section class="hero">
+      <h1>Configure one BIG-IP</h1>
+      <p>Use the adaptor to read a saved configuration and rehearse a checked change on one device.</p>
+    </section>
+    <div class="bento guide">
+      <section class="card journey device">
+        <h2>Run the device example</h2>
+        <ol class="steps">
+          <li>Follow the selected guide to install the SDK or open the browser example.</li>
+          <li>Read the saved virtual server. Find its pool and the TLS references in its client SSL profile.</li>
+          <li>Run the pool change against the fixture. Check the result and retain its run ID where the guide provides one.</li>
+          <li>Restore the original value and verify it with a read.</li>
+        </ol>
+        {{device-tabs}}
+      </section>
+      <section class="card">
+        <h2>Trace the configuration</h2>
+        <ol class="flow vertical"><li>Virtual server</li><li>Pool and client SSL profile</li><li>Pool members and TLS references</li></ol>
+        <p><a href="{{root}}sdk/docs/design/layers.html#the-adaptor">Adaptor architecture</a></p>
+        <p><a href="{{root}}sdk/docs/design/execution-timelines.html">Checked execution and recovery</a></p>
+      </section>
+    </div>
+  </main>
+  {{footer}}
+</body>
+</html>

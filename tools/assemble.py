@@ -3,10 +3,13 @@ import argparse
 from datetime import datetime, timezone
 from html import escape
 import json
+import posixpath
 from pathlib import Path
 import re
 import shutil
 import tarfile
+
+from onboarding import LANGUAGES, assemble_onboarding, native_landing_languages, return_link
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = b"https://bitwisecook.github.io/"
@@ -53,21 +56,42 @@ def stamp(info):
     return f'{escape(info["version"])} · Rendered <time datetime="{info["rendered_at"]}">{date}</time>'
 
 
+def validate_sdk_onboarding(directory):
+    for language in LANGUAGES.values():
+        native = directory / language.native
+        guide = directory / language.guide
+        if not native.is_file():
+            raise FileNotFoundError(native)
+        source = guide.read_text(encoding="utf-8")
+        if f'id="{language.estate_section}"' not in source:
+            raise ValueError(f"{guide}: missing estate section {language.estate_section}")
+
+
 def update_pages(directory, info):
-    footer = f'<footer class="build-stamp">{stamp(info)}</footer>'.encode()
+    build_stamp = stamp(info)
+    native_entries = native_landing_languages() if directory.name == "sdk" else {}
     for path in directory.rglob("*"):
         if not path.is_file() or path.suffix not in TEXT_EXTENSIONS:
             continue
         data = updated = path.read_bytes()
         for old, new in ROUTES.items():
             updated = updated.replace(CANONICAL + old, CANONICAL + new)
+        entry = native_entries.get(path.relative_to(directory).as_posix())
+        back_link = ""
+        if entry:
+            back = posixpath.relpath(directory.parent, path.parent) + "/"
+            back_link = return_link(back, entry) + " · "
+        marker = b'<footer class="build-stamp">'
+        footer = marker + f"{back_link}{build_stamp}</footer>".encode()
         # Report applications already include their own engine stamp.
         is_generated_app = directory.name == "report" and path.parent != directory
-        if path.suffix == ".html" and not is_generated_app and b'class="build-stamp"' not in updated:
+        if entry and b'class="build-stamp"' in updated:
+            updated = updated.replace(marker, marker + back_link.encode(), 1)
+        elif path.suffix == ".html" and not is_generated_app and b'class="build-stamp"' not in updated:
             if b"</body>" in updated:
                 start, end = updated.rsplit(b"</body>", 1)
                 updated = start + footer + b"</body>" + end
-            elif path == directory / "index.html":
+            elif entry or path == directory / "index.html":
                 start, delimiter, end = updated.rpartition(b"</html>")
                 updated = start + footer + delimiter + end if delimiter else updated + footer
         if data != updated:
@@ -84,6 +108,7 @@ def main():
     args.out.mkdir()
     unpack_sdk(args.sdk, args.out / "sdk")
     shutil.copytree(args.report, args.out / "report")
+    validate_sdk_onboarding(args.out / "sdk")
     info = {}
     for product, pages in PAGES.items():
         directory = args.out / product
@@ -97,11 +122,9 @@ def main():
         "revision": args.revision,
         "rendered_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    template = (ROOT / "index.html").read_text()
-    for product, values in info.items():
-        template = template.replace("{{" + product + "}}", stamp(values))
-    (args.out / "index.html").write_text(template)
-    shutil.copyfile(ROOT / "site.css", args.out / "site.css")
+    assemble_onboarding(ROOT, args.out, {product: stamp(values) for product, values in info.items()})
+    for asset in ("site.css", "language.js"):
+        shutil.copyfile(ROOT / asset, args.out / asset)
     (args.out / "build-info.json").write_text(json.dumps(info, indent=2) + "\n")
 
 

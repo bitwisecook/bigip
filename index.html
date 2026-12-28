@@ -4,18 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <title>BIG-IP tools and documentation</title>
-  <link rel="stylesheet" href="site.css">
+  <title>Get started with BIG-IP</title>
+  <link rel="stylesheet" href="{{root}}site.css">
+  <script src="{{root}}language.js" defer></script>
 </head>
 <body>
-  <main>
-    <h1>BIG-IP tools and documentation</h1>
-    <ul class="projects">
-      <li><a href="sdk/">BIG-IP SDK</a><p>Architecture, design, language manuals and API references.</p><small>{{sdk}}</small></li>
-      <li><a href="report/">BIG-IP report</a><p>Generate a configuration report in your browser or view an example estate.</p><small>{{report}}</small></li>
-      <li><a href="https://bitwisecook.github.io/tcl-lsp/">Tcl-LSP</a><p>Tcl compiler explorer, specification studio and language tools.</p></li>
-    </ul>
+  {{header}}
+  <main id="main">
+    <section class="hero">
+      <h1>Get started with BIG-IP</h1>
+      <p>Use the BIG-IP SDK to inspect configuration, check a change or plan a deployment across an estate.</p>
+    </section>
+    <div class="bento">
+      <section class="card journey device" aria-labelledby="device-title">
+        <h2 id="device-title">Configure one BIG-IP</h2>
+        <p>Follow a listener to its pool and TLS configuration. Check a pool change and restore it in a fixture.</p>
+        <ol class="flow" aria-label="Device workflow"><li>Inspect</li><li>Check</li><li>Restore</li></ol>
+        {{device-tabs}}
+      </section>
+      <section class="card journey estate" aria-labelledby="estate-title">
+        <h2 id="estate-title">Deploy to an estate</h2>
+        <p>Plan an application across an HA LTM pair and BIG-IP DNS. Rehearse publication and rollback.</p>
+        <ol class="flow" aria-label="Estate workflow"><li>Define</li><li>Plan</li><li>Rehearse</li></ol>
+        {{estate-tabs}}
+      </section>
+      <section class="card">
+        <h2><a href="{{root}}sdk/docs/design/layers.html">Architecture</a></h2>
+        <p>See how the application, estate, adaptor, driver and transport fit together.</p>
+      </section>
+      <section class="card">
+        <h2><a href="{{root}}report/">BIG-IP report</a></h2>
+        <p>Inspect a configuration in your browser or explore the example estate.</p>
+      </section>
+      <section class="card">
+        <h2><a href="https://bitwisecook.github.io/tcl-lsp/">Tcl-LSP</a></h2>
+        <p>Explore Tcl tooling, the compiler explorer and the specification studio.</p>
+      </section>
+    </div>
   </main>
-  <footer>{{site}}</footer>
+  {{footer}}
 </body>
 </html>

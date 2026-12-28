@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Deploy to an estate</title>
+  <link rel="stylesheet" href="{{root}}site.css">
+  <script src="{{root}}language.js" defer></script>
+</head>
+<body>
+  {{header}}
+  <main id="main">
+    <section class="hero">
+      <h1>Deploy to an estate</h1>
+      <p>Plan an application across high-availability LTM and BIG-IP DNS (GTM). Start with the shared rehearsal.</p>
+    </section>
+    <div class="bento guide">
+      <section class="card journey estate">
+        <h2>Run the estate example</h2>
+        <ol class="steps">
+          <li>Read the estate definition. Identify the LTM pair, the DNS authority and their roles.</li>
+          <li>Read the application definition and check where the plan places each object.</li>
+          <li>Run the language example. Inspect the preview or rehearsal output before you use an apply operation on a device.</li>
+          <li>Use the shared deployment guide to check publication order, verification and rollback.</li>
+        </ol>
+        {{estate-tabs}}
+      </section>
+      <section class="card">
+        <h2>Trace the deployment</h2>
+        <ol class="flow vertical"><li>Application and estate definition</li><li>Plan for LTM and DNS</li><li>Check readiness, then publish</li></ol>
+        <p><a href="{{root}}sdk/docs/guides/estate-deployment.html">Shared deployment guide</a></p>
+        <p><a href="{{root}}sdk/docs/design/estate-definition.html">Estate definition</a></p>
+        <p><a href="{{root}}sdk/docs/design/diagrams/checkout-timeline.html">Interactive publication and rollback timeline</a></p>
+      </section>
+    </div>
+  </main>
+  {{footer}}
+</body>
+</html>

@@ -10,3 +10,10 @@ The Pages workflow calls each repository's build workflow at a pinned revision.
 It builds both sites from exact commits and keeps the original UTC render dates
 when it assembles the shared site. The deployed `build-info.json` records the
 commits, versions and render dates.
+
+The hub and its two Getting started guides share a language picker. The
+`lang` query parameter makes selections shareable and carries them across
+guide links. The browser also remembers the selection for visits without a
+language in the URL. The native manuals have a direct link back to the hub.
+Keep language routes in `tools/onboarding.py` aligned with the SDK producer.
+Assembly checks that each native manual and linked estate section exists.
