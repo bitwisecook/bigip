@@ -9,6 +9,7 @@ import re
 import shutil
 import tarfile
 
+from design_kit import publish as publish_design
 from onboarding import LANGUAGES, assemble_onboarding, native_landing_languages, return_link
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,7 +126,7 @@ def main():
     assemble_onboarding(ROOT, args.out, {product: stamp(values) for product, values in info.items()})
     for asset in ("site.css", "language.js"):
         shutil.copyfile(ROOT / asset, args.out / asset)
-    shutil.copytree(ROOT / "style-guide", args.out / "style-guide")
+    publish_design(args.out / "style-guide")
     (args.out / "build-info.json").write_text(json.dumps(info, indent=2) + "\n")
 
 

@@ -18,6 +18,20 @@ language in the URL. The native manuals have a direct link back to the hub.
 Keep language routes in `tools/onboarding.py` aligned with the SDK producer.
 Assembly checks that each native manual and linked estate section exists.
 
-The [visual style guide](style-guide/index.html) defines the Golden Oat and
-Glacier palette, shapes and components for the docs and Control Offsite.
-Use [the shared CSS tokens](style-guide/tokens.css) in consuming themes.
+The [visual style guide](https://bitwisecook.github.io/bigip/style-guide/)
+defines the Golden Oat and Glacier palette, shapes and components for BIG-IP
+docs and applications. Tcl-LSP has its own design.
+
+The private BIG-IP design repository owns the guide and CSS. This hub
+publishes the three approved release files from the pinned
+[design bundle](vendor/bigip-design/source.json). Pages verifies the file
+hashes and needs no private repository credentials. Use the same pinned
+[tokens](vendor/bigip-design/style-guide/tokens.css) in consumer builds.
+
+To update the bundle from an authorised local checkout, run:
+
+```sh
+python3 tools/design_kit.py /path/to/bigip-design v1.0.0
+```
+
+Commit the updated assets and source manifest together.
