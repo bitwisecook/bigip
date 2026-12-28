@@ -38,7 +38,7 @@ HEADER = """<a class="skip" href="#main">Skip to content</a>
     <div class="wrap">
       <a class="brand" href="{root}" data-carry-language>BIG-IP</a>
       <nav aria-label="Main navigation">
-        <a href="{root}" data-carry-language>Getting started</a>
+        {getting_started}
         <a href="{root}sdk/rustdoc/bigip_control/index.html" data-current-manual>Rust native docs</a>
         <a href="{root}sdk/docs/design/layers.html">Architecture</a>
         <a href="{root}report/">Report</a>
@@ -101,7 +101,15 @@ def assemble_onboarding(source: Path, destination: Path, stamps):
     for relative in destinations:
         root = "./" if relative == "index.html" else "../"
         template = (source / relative).read_text(encoding="utf-8")
-        values = {"root": root, "header": HEADER.format(root=root), "footer": footer}
+        getting_started = (
+            '<a href="../" data-carry-language>Getting started</a>'
+            if relative != "index.html" else ""
+        )
+        values = {
+            "root": root,
+            "header": HEADER.format(root=root, getting_started=getting_started),
+            "footer": footer,
+        }
         for journey in GUIDES:
             values[f"{journey}-tabs"] = language_picker(root, journey, relative == "index.html")
         for key, value in values.items():
